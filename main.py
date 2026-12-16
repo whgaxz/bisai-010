@@ -1,13 +1,15 @@
 import os
+from pathlib import Path
 
 TEXT = "It's me, your balance: you just spent $86 on a 'self-watering' plant at 2 a.m. I watered your savings down to $4.09. Sleep tight."
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    text = TEXT.strip()
+    assert 1 <= len(text) <= 179, f"entry length out of range: {len(text)}"
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
